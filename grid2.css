@@ -1,0 +1,56 @@
+
+/* Untuk Mobile (Default) */
+.container {
+    display: grid;
+    /* Membuat 2 kolom per baris yang sama lebar */
+    grid-template-columns: repeat(1, 1fr); 
+    /* Mengatur tinggi kotak (bisa diubah sesuai keinginan) */
+    grid-auto-rows: 100px; 
+    gap: 10px;
+    padding: 10px;
+}    
+
+/*item fix*/
+.item {
+    background-color: brown;
+    border: 8px solid burlywood;
+    color: chartreuse;
+    /*border radius emg supposed to be here, not in media screen*/
+    border-radius: 20px; 
+    /* Agar teks di tengah kotak yang besar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-align: center;
+}
+/* Untuk Tablet */
+@media screen and (min-width:768px){
+    .container {
+        /* Membuat 2 kolom per baris sama lebar */
+        grid-template-columns: repeat(2, 1fr); 
+        /* Membuat kotak lebih tinggi di laptop */
+        grid-auto-rows: 125px; 
+        gap: 15px;
+    }
+}
+
+/* Untuk Laptop */
+@media screen and (min-width: 1200px) {
+    .container {
+        /* Membuat 4 kolom per baris sama lebar */
+        grid-template-columns: repeat(4, 1fr); 
+        /* Membuat kotak lebih tinggi di laptop */
+        grid-auto-rows: 150px; 
+        gap: 20px;
+    }
+}
+
+
+/*
+Apa saja yang diubah?
+border-radius pindah ke .item: Di CSS, radius itu mengatur sudut elemen itu sendiri. Karena yang mau kita buat bulat adalah "kotak-kotaknya", maka kita pasang di .item.
+grid-template-columns: repeat(4, 1fr): Ini cara yang benar untuk bilang "aku mau 4 kolom yang lebarnya bagi rata".
+grid-auto-rows: Ini kunci buat bikin kotak kamu "besar" secara vertikal. Kamu bisa ganti 150px jadi lebih besar kalau mau lebih raksasa lagi.
+Flexbox di .item: Aku tambahin display: flex dkk supaya teks "Kotak 1" tetap di tengah-tengah meskipun kotaknya sudah jadi besar.
+*/
